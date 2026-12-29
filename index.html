@@ -40,7 +40,7 @@ a{color:inherit}
 .logo b{color:var(--ac)}
 .sd-fold{border:none;background:none;color:var(--faint);font-size:16px;padding:2px 6px;border-radius:6px}
 .sd-fold:hover{background:var(--line)}
-.sd-proj{padding:0 18px 14px;color:var(--sub);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sd-proj{flex:none;padding:0 18px 14px;color:var(--sub);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nav-list{padding:4px 10px;flex:1}
 .nav{display:flex;align-items:center;gap:10px;width:100%;border:none;background:none;text-align:left;padding:8px 10px;border-radius:8px;color:var(--text)}
 .nav:hover{background:#edf2f7}
@@ -534,6 +534,53 @@ body.namu .lk.term:hover{text-decoration:underline}
 .mgrp:hover{color:var(--ac2)}
 
 
+/* 데모 스토리 */
+.dm{display:grid;grid-template-columns:minmax(0,1fr) 236px;gap:36px;max-width:1120px;align-items:start}
+.dm-hd{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.dm-hd+.desc{margin-bottom:22px}
+.dm-s{border-top:1px solid var(--line);padding:22px 0 14px;scroll-margin-top:10px}
+.dm-s:first-of-type{border-top:none;padding-top:4px}
+.dm-s>h3{font-size:16.5px;font-weight:800;margin:0 0 2px;display:flex;align-items:center;gap:8px}
+.dm-s>h3 i{font-style:normal;font-size:12px;color:var(--ac2);background:var(--acs);border-radius:6px;padding:1px 7px}
+.dm-s>.desc{margin-bottom:14px}
+.dm-2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.dm-3{display:grid;grid-template-columns:1.2fr 1.2fr .8fr 1fr;gap:0 12px}
+.dm-side{position:sticky;top:0;font-size:13px}
+.dm-side .card{padding:14px}
+.dm-nav{display:flex;align-items:center;gap:8px;width:100%;border:none;background:none;text-align:left;padding:4px 6px;border-radius:7px}
+.dm-nav:hover{background:var(--panel)}
+.dm-nav b{width:16px;text-align:center;color:var(--line2)}
+.dm-nav.ok b{color:var(--ok)}
+.dm-warn{display:block;width:100%;border:none;text-align:left;background:var(--warns);color:#8a5300;border-radius:8px;padding:7px 10px;margin-top:6px;font-size:12.5px;line-height:1.5}
+.dm-warn:hover{background:#ffeacb}
+.dm-strip{display:flex;gap:10px;overflow-x:auto;padding:4px 0 6px;margin-bottom:4px}
+.dm-act{flex:none;max-width:100%}
+.dm-act>span{display:block;font-size:11.5px;color:var(--sub);margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px}
+.dm-act>div{display:flex;gap:3px}
+.dm-c{width:22px;height:22px;border-radius:5px;background:#eaeff4;border:none;padding:0;font-size:10px;color:#fff}
+.dm-c.in{background:var(--ac)}
+.dm-c:hover{outline:2px solid var(--ac2)}
+.dm-sum{font-size:13px;background:var(--acs);border-radius:8px;padding:8px 12px;margin-bottom:16px}
+.dm-b{border:1px solid var(--line);border-radius:12px;padding:12px 14px 6px;margin-bottom:10px;background:#fff}
+.dm-bh{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.dm-bh>.n{font-weight:800;color:var(--ac2);width:20px;text-align:center;flex:none}
+.dm-bh>.t{flex:1;min-width:0;font-weight:700}
+.dm-b .wr{margin-bottom:8px}
+.dm-b .lbl{margin-bottom:3px;font-size:12px}
+.dm-ref{font-size:12px;color:var(--sub);margin:-2px 0 8px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dm-ref a{color:var(--ac2);cursor:pointer}
+.dm-time{display:flex;align-items:center;gap:10px;font-size:13px;margin:4px 0 12px}
+.dm-bar{flex:1;height:8px;border-radius:4px;background:#eaeff4;overflow:hidden}
+.dm-bar i{display:block;height:100%;background:var(--ac)}
+.dm-time.over{color:var(--err);font-weight:600}.dm-time.over .dm-bar i{background:var(--err)}
+.dm-p{display:grid;grid-template-columns:auto 110px 1fr auto;gap:10px;align-items:center;margin-bottom:6px}
+.dm-p .av{width:30px;height:30px;border-radius:8px;font-size:13px}
+.dm-t{display:grid;grid-template-columns:100px 1fr 120px 100px auto;gap:6px;margin-bottom:6px}
+.dm-t.end .inp{color:var(--faint)}
+.dm-f{display:flex;align-items:center;gap:8px;font-size:13px;margin-bottom:6px}
+.dm-add{border-style:dashed!important}
+button.chip{border:none;cursor:pointer}
+@media (max-width:1180px){.dm{grid-template-columns:minmax(0,1fr)}.dm-side{position:static;order:-1}.dm-3{grid-template-columns:1fr 1fr}.dm-navs{display:flex;flex-wrap:wrap;gap:0 6px}.dm-nav{width:auto}}
+
 /* 내보내기 화면 */
 .xp-ov{position:fixed;inset:0;z-index:65;background:#e9eef3;display:grid;grid-template-columns:290px 1fr}
 .xp-side{background:#fff;border-right:1px solid var(--line);padding:18px;overflow:auto;display:flex;flex-direction:column;gap:9px}
@@ -615,6 +662,13 @@ const S={page:'info',sel:{story:null,char:null,term:null,event:null},edit:{char:
   probOpen:false,lastFile:null,lsErr:false,relSel:null,fold:false,flash:null,view:'write',toc:true,panel:false,focus:false,swAct:null,taBind:null};
 try{if(localStorage.getItem('jmm_view')==='side')S.view='side';Object.assign(S,JSON.parse(localStorage.getItem('jmm_sw')||'{}'))}catch(e){}
 
+const DM_REL={head:['본편 앞부분','본편의 시작을 그대로 보여줘요','본편의 시작을 그대로 보여줌'],mid:['본편 중간','한 대목을 떼어 와서 보여줘요','본편의 한 대목을 떼어 와서 보여줌'],side:['외전·이전 이야기','본편 밖에서 일어난 이야기예요','본편 밖에서 일어난 이야기'],only:['데모 전용','데모에서만 볼 수 있는 이야기예요','데모에서만 볼 수 있는 이야기']};
+const DM_GOAL=['행사·전시','스팀 등 체험판','퍼블리셔·투자 제출','크라우드 펀딩','공모전','내부 테스트'];
+const DM_STEP=['도입','배우기','전개','절정','마무리'];
+const DM_KIND=['그림','소리','글','화면·UI','프로그램','번역','기타'],DM_STATE=['해야 함','하는 중','끝남'];
+const DM_TODO=[['화면·UI','타이틀 화면'],['그림','배경 그림'],['그림','캐릭터 표정'],['소리','배경 음악'],['소리','효과음'],['글','대사 마지막 교정'],['화면·UI','데모 끝 화면'],['번역','영어 번역'],['프로그램','처음으로 되돌리기 (전시용)']];
+const DM_FIELD=['플랫폼','지원 언어','조작 방법','저장·이어하기','설문·의견 받는 곳','스토어 주소','담당·연락처'];
+const newDemo=()=>({title:'',pitch:'',goal:'',audience:'',minutes:null,due:'',rel:'head',from:'',to:'',when:'',before:'',know:'',beats:[],pick:{},note:{},show:'',hide:'',fs:{},end:'',hook:'',after:'',link:'',todos:[],fields:[]});
 function newData(){
   return {app:'전지적 메롱 시점',ver:1,
     info:{title:'',logline:'',synopsis:'',cover:'',
@@ -624,14 +678,14 @@ function newData(){
     characters:[],
     termCats:['장소','단체','개념','설정','사물','사건'],terms:[],
     relations:{nodes:[],edges:[],notes:[],view:{x:60,y:40,z:1}},
-    foreshadows:[],memos:[],
+    foreshadows:[],memos:[],demo:newDemo(),
     ui:{mode:'normal'}};
 }
 function normalize(d){
   const b=newData();
   if(!d||typeof d!=='object') return b;
   for(const k in b){ if(d[k]===undefined) d[k]=b[k]; }
-  for(const k of ['info','timeline','relations','ui']) for(const kk in b[k]) if(d[k][kk]===undefined) d[k][kk]=b[k][kk];
+  for(const k of ['info','timeline','relations','ui','demo']) for(const kk in b[k]) if(d[k][kk]===undefined) d[k][kk]=b[k][kk];
   d.story.acts=d.story.acts||[];
   d.story.acts.forEach(a=>{a.beats=a.beats||[];a.beats.forEach(be=>{be.scenes=be.scenes||[];be.date=be.date||{y:null,m:null,d:null}})});
   d.characters.forEach(c=>{c.keywords=c.keywords||[];c.fields=c.fields||[];if(c.weight===undefined)c.weight=true});
@@ -1082,6 +1136,7 @@ function collectTexts(){
   D.foreshadows.forEach(f=>add(f.desc,'fs:'+f.id,`복선 · ${f.name}`));
   D.memos.forEach(m=>add(m.text,'memo:'+m.id,`메모 · ${m.kind}`));
   D.relations.notes.forEach(n=>add(n.text,'page:rel','관계도 · 메모'));
+  demoTexts().forEach(([l,t])=>add(t,'page:demo','데모 스토리 · '+l));
   return T;
 }
 const FS_LABEL={open:'미회수',done:'회수됨',drop:'회수 안 함'};
@@ -1123,7 +1178,7 @@ function go(spec){
 }
 
 /* ───────── 화면 그리기 ───────── */
-const NAV=[['info','기본 정보','▤'],['timeline','연표','⇢'],['story','스토리','✎'],['chars','캐릭터','☺'],['rel','관계도','⇄'],['weight','비중','▦'],['terms','용어 사전','❖'],['fs','복선','◆'],['memo','메모','✦']];
+const NAV=[['info','기본 정보','▤'],['timeline','연표','⇢'],['story','스토리','✎'],['demo','데모 스토리','▷'],['chars','캐릭터','☺'],['rel','관계도','⇄'],['weight','비중','▦'],['terms','용어 사전','❖'],['fs','복선','◆'],['memo','메모','✦']];
 const FULL=['story','rel'];
 // 쓰던 칸이 화면에서 빠질 때 브라우저가 늦게 보내는 change가 새 내용을 옛 글로 덮지 않게 막아요
 let QUIET=false;
@@ -1545,6 +1600,132 @@ document.addEventListener('keydown',ev=>{
   const fs=$$('.ms .tt,.ms .wr>textarea'),to=fs[fs.indexOf(t)+dir];if(!to)return;
   ev.preventDefault();to.focus();const p=dir>0?0:to.value.length;to.setSelectionRange(p,p);
 });
+
+/* ── 데모 스토리 ── */
+function demoTexts(){
+  const d=D.demo,T=[['한 줄 소개',d.pitch],['시점',d.when],['앞서 있었던 일',d.before],['알고 시작하는 것',d.know],['보여줄 것',d.show],['아낄 것',d.hide],['끝나는 장면',d.end],['남길 궁금증',d.hook],['끝난 뒤 화면',d.after],['본편과의 연결',d.link]];
+  d.beats.forEach((b,i)=>['title','text','play','diff'].forEach(k=>T.push([`흐름 ${i+1}`,b[k]])));
+  d.fields.forEach(f=>T.push([f.label||'그 밖에',f.value]));
+  Object.entries(d.note).forEach(([id,v])=>{if(charById(id))T.push(['나오는 인물',v])});
+  return T.filter(([,t])=>t);
+}
+// 본편에서 데모가 차지하는 자리. 칸 하나 = 장면 하나(장면이 없는 날짜별 틀은 그 자체로 한 칸)
+function demoRange(){
+  const d=D.demo,fl=storyFlat(),isU=x=>x.type==='scene'||(x.type==='beat'&&!x.node.scenes.length),all=fl.filter(isU);
+  const a=d.rel==='only'?-1:fl.findIndex(x=>x.id===d.from),none={fl,all,units:[],bad:false};
+  if(a<0)return none;
+  let b=d.to?fl.findIndex(x=>x.id===d.to):a;if(b<0)b=a;
+  const e=fl[b];
+  while(b+1<fl.length&&((e.type==='act'&&fl[b+1].type!=='act')||(e.type==='beat'&&fl[b+1].type==='scene')))b++;
+  return b<a?{...none,bad:true}:{...none,units:fl.slice(a,b+1).filter(isU)};
+}
+const beatOf=x=>x.type==='scene'?x.beat:x.type==='beat'?x.node:null;
+const dayOf=x=>{const b=beatOf(x);return b?[b.dayLabel,fmtDate(b.date)].filter(Boolean).join(' · '):''};
+// 데모에 실제로 들어가는 본편 칸: 흐름에 이어 둔 장면이 있으면 그것, 없으면 고른 범위
+function demoNodes(R=demoRange()){
+  const by=new Map(R.fl.map(x=>[x.id,x])),l=D.demo.beats.map(b=>by.get(b.node)).filter(Boolean);
+  return [...new Set(l.length?l:R.units)];
+}
+const demoNodeText=x=>x.type==='beat'?beatFullText(x.node):x.type==='act'?nodeText(x)+'\n'+x.node.beats.map(beatFullText).join('\n'):nodeText(x);
+function demoIds(ns){const s=new Set();ns.forEach(x=>{s.add(x.id);if(x.type==='beat')x.node.scenes.forEach(c=>s.add(c.id));if(x.type==='act')x.node.beats.forEach(b=>{s.add(b.id);b.scenes.forEach(c=>s.add(c.id))})});return s}
+function demoPeople(){
+  const d=D.demo,txt=demoNodes().map(demoNodeText).join('\n')+'\n'+demoTexts().map(t=>t[1]).join('\n'),low=norm(txt);
+  const on=(o,auto)=>d.pick[o.id]??auto;
+  const linked=new Set([...txt.matchAll(RE_LINK)].map(m=>norm(m[1])));
+  const cs=D.characters.filter(c=>c.name).map(c=>({o:c,on:on(c,countMentions(c,txt)>0)}));
+  const ts=D.terms.filter(t=>t.name).map(t=>({o:t,on:on(t,namesOf(t).some(n=>linked.has(norm(n))||(n.length>1&&low.includes(norm(n)))))}));
+  return {cs,ts};
+}
+function demoFs(){
+  const ids=demoIds(demoNodes());
+  return D.foreshadows.filter(f=>ids.has(f.plant)||ids.has(f.payoff)).map(f=>({f,open:ids.has(f.payoff),hide:D.demo.fs[f.id]==='hide'}));
+}
+const demoMin=()=>D.demo.beats.reduce((n,b)=>n+(isNum(b.min)?b.min:0),0);
+const beatName=(b,i)=>{const x=findStory(b.node);return b.title||(x&&(x.node.title||snip(x.type==='scene'?x.node.content:x.node.summary)))||`흐름 ${i+1}`};
+const DM_SEC=[['sum','데모 개요'],['when','어느 시점의 이야기인가'],['flow','데모 흐름'],['cast','나오는 인물과 용어'],['show','보여줄 것과 아낄 것'],['end','끝맺음과 본편 연결'],['todo','준비할 것'],['etc','그 밖에']];
+function demoCheck(){
+  const d=D.demo,R=demoRange(),ns=demoNodes(R),P=demoPeople(),W=[],has=t=>!!(t&&String(t).trim());
+  const done={sum:has(d.pitch)&&isNum(d.minutes),when:(d.rel!=='only'&&R.units.length>0)||has(d.when),flow:d.beats.length>0,cast:P.cs.some(c=>c.on),show:has(d.show)||has(d.hide),end:has(d.end)||has(d.hook),todo:d.todos.length>0,etc:d.fields.some(f=>has(f.value))};
+  const w=(t,go)=>W.push({t,go}),sum=demoMin();
+  if(R.bad)w('끝나는 지점이 시작 지점보다 앞에 있어요','when');
+  if(isNum(d.minutes)&&sum>d.minutes)w(`흐름을 다 더하면 목표보다 ${sum-d.minutes}분 길어요`,'flow');
+  const nomin=d.beats.filter(b=>!isNum(b.min)).length;
+  if(sum&&nomin)w(`시간을 안 적은 흐름이 ${nomin}개 있어요`,'flow');
+  const mine=demoTexts().filter(([,t])=>hasUndec(t)).length;if(mine)w(`이 기획서에 아직 미정인 칸이 ${mine}개 있어요`,'');
+  ns.forEach(x=>{
+    if(x.type==='scene'&&!has(x.node.content))w(`본편 “${x.label}”이 아직 비어 있어요`,'node:'+x.id);
+    else if(x.node.undec||hasUndec(demoNodeText(x)))w(`본편 “${x.label}”에 미정이 있어요`,'node:'+x.id);
+  });
+  demoFs().forEach(({f,open,hide})=>{if(open&&!hide)w(`복선 “${f.name}”의 답이 데모에서 밝혀져요`,'show')});
+  return {done,W};
+}
+function demoSide(){
+  const {done,W}=demoCheck(),n=DM_SEC.filter(([k])=>k!=='etc'&&done[k]).length;
+  return `<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:6px"><b>기획서 채우기</b><span class="mini">${n} / ${DM_SEC.length-1}</span></div>
+    <div class="dm-navs">${DM_SEC.map(([k,l])=>`<button class="dm-nav ${done[k]?'ok':''}" data-act="dmJump" data-v="${k}"><b>${done[k]?'✓':'○'}</b>${l}${k==='etc'?' <span class="mini">(선택)</span>':''}</button>`).join('')}</div>
+    <div class="mini" style="margin-top:8px">빈 칸은 기획서에 안 나와요. 필요한 것만 채워도 돼요.</div></div>
+    ${W.length?`<div style="margin-top:14px"><b>보내기 전에 확인</b>${W.slice(0,8).map(x=>x.go.startsWith('node:')?`<button class="dm-warn" data-go="${x.go}">${esc(x.t)} ›</button>`:x.go?`<button class="dm-warn" data-act="dmJump" data-v="${x.go}">${esc(x.t)}</button>`:`<button class="dm-warn" data-act="probs">${esc(x.t)}</button>`).join('')}${W.length>8?`<div class="mini" style="margin-top:6px">외 ${W.length-8}개</div>`:''}</div>`:''}`;
+}
+function demoTime(){
+  const t=demoMin(),g=D.demo.minutes;if(!t&&!isNum(g))return '';
+  return `<div class="dm-time ${isNum(g)&&t>g?'over':''}"><span>모두 ${t}분${isNum(g)?` / 목표 ${g}분`:''}</span>${isNum(g)&&g>0?`<span class="dm-bar"><i style="width:${Math.min(100,t/g*100)}%"></i></span>`:''}</div>`;
+}
+function demoCast(){
+  const {cs,ts}=demoPeople(),d=D.demo,off=cs.filter(c=>!c.on),toff=ts.filter(t=>!t.on);
+  const add=(l)=>l.map(({o})=>`<button class="chip gray" data-act="dmPick" data-id="${o.id}" data-v="1">+ ${esc(o.name)}</button>`).join('');
+  return `${cs.filter(c=>c.on).map(({o})=>`<div class="dm-p">${av(o)}<b>${esc(o.name)} <span class="mini">${esc(o.role||'')}</span></b><input class="inp" data-bind="demo||note.${o.id}" value="${esc(d.note[o.id]||'')}" placeholder="데모에서의 모습 (예: 이름만 밝히고 정체는 숨김)"><button class="btn ghost sm" data-act="dmPick" data-id="${o.id}" title="데모에서 빼기">✕</button></div>`).join('')||`<div class="mini" style="margin-bottom:8px">${D.characters.length?'본편 장면을 이으면 나오는 사람을 자동으로 찾아요. 아래에서 직접 골라도 돼요.':'캐릭터를 만들면 여기서 고를 수 있어요.'}</div>`}
+    ${off.length?`<div class="chips" style="margin:4px 0 16px">${add(off)}</div>`:''}
+    <div class="lbl" style="margin-top:14px">나오는 용어 <span class="mini">기획서에는 한 줄 설명이 같이 들어가요</span></div>
+    <div class="chips">${ts.filter(t=>t.on).map(({o})=>`<span class="chip" data-tip="term:${o.id}">${esc(o.name)}<button data-act="dmPick" data-id="${o.id}" title="빼기">✕</button></span>`).join('')}${add(toff)||''}${ts.length?'':'<span class="mini">용어 사전이 비어 있어요</span>'}</div>`;
+}
+PAGES.demo=()=>{
+  const d=D.demo,R=demoRange(),inn=new Set(R.units.map(x=>x.id)),sec=(k,t)=>`<section class="dm-s" id="dm-${k}"><h3><i>${DM_SEC.findIndex(x=>x[0]===k)+1}</i>${DM_SEC.find(x=>x[0]===k)[1]}</h3><p class="desc">${t}</p>`;
+  const f=(k,l,ph,rows=2)=>`<div class="field"><label>${l}</label>${wrHtml('demo||'+k,d[k],{rows,ph})}</div>`;
+  const opt=(l,v,e)=>`<option value="">${e}</option>`+l.map(o=>`<option ${o===v?'selected':''}>${o}</option>`).join('');
+  const u=R.units,d0=u.length?dayOf(u[0]):'',d1=u.length?dayOf(u.at(-1)):'',ch=u.reduce((n,x)=>n+(x.type==='scene'?(x.node.content||'').length:0),0);
+  const strip=R.all.length?`<div class="dm-strip">${D.story.acts.map((a,i)=>{const c=R.all.filter(x=>x.act===a);return c.length?`<div class="dm-act"><span>${esc(headText(i+1,a.title))}</span><div>${c.map(x=>`<button class="dm-c ${inn.has(x.id)?'in':''}" data-go="node:${x.id}" title="${esc(x.label)}"></button>`).join('')}</div></div>`:''}).join('')}</div>`:'';
+  const beats=d.beats.map((b,i)=>{const k=n=>`dbeat|${b.id}|${n}`,x=findStory(b.node),src=x&&snip(x.type==='scene'?x.node.content:x.node.summary);
+    return `<div class="dm-b" data-beat="${b.id}"><div class="dm-bh"><span class="n">${i+1}</span><input class="inp t" data-bind="${k('title')}" value="${esc(b.title)}" placeholder="${x?esc(beatName(b,i)):'무슨 대목인지 (예: 골목에서 눈을 뜬다)'}">
+      <select class="inp xs" data-bind="${k('step')}" title="이야기에서 맡은 일">${opt(DM_STEP,b.step,'단계')}</select><input class="inp xs" style="width:58px" type="number" min="0" data-num data-bind="${k('min')}" value="${isNum(b.min)?b.min:''}" placeholder="분"><span class="mini">분</span>
+      <button class="btn ghost sm" data-act="dmBeatMove" data-id="${b.id}" data-v="-1" title="위로">▲</button><button class="btn ghost sm" data-act="dmBeatMove" data-id="${b.id}" data-v="1" title="아래로">▼</button><button class="btn ghost sm danger" data-act="dmBeatDel" data-id="${b.id}" title="지우기">✕</button></div>
+      <div class="row" style="margin-bottom:8px;flex-wrap:nowrap"><span class="mini" style="flex:none">본편 장면</span><select class="inp xs" style="flex:1;min-width:0" data-bind="${k('node')}" data-full>${storyOptions(b.node,'— 데모에만 있음 —')}</select></div>
+      ${x?`<span class="dm-ref">본편: ${esc(src)} <a data-go="node:${x.id}">열어 보기 ›</a></span>`:''}
+      ${wrHtml(k('text'),b.text,{rows:2,ph:'무슨 일이 일어나는지'})}
+      <div class="dm-2"><div><div class="lbl">플레이어가 하는 것</div>${wrHtml(k('play'),b.play,{ph:'예: 골목을 조사하고 회중시계를 줍는다'})}</div><div><div class="lbl">본편과 다르게 할 점</div>${wrHtml(k('diff'),b.diff,{ph:'예: 대사를 절반으로 줄인다'})}</div></div></div>`}).join('');
+  const fresh=u.filter(x=>!d.beats.some(b=>b.node===x.id)).length,fs=demoFs();
+  return `<div class="dm"><div>
+    <div class="dm-hd"><h1 class="h1">데모 스토리</h1><div class="tools"><button class="btn sm" data-act="dmCopy" title="노션이나 메신저에 붙여 넣을 수 있게 글로 복사해요">글로 복사</button><button class="btn pri sm" data-act="dmExport">기획서로 내보내기</button></div></div>
+    <p class="desc">데모에 무엇을 넣고 어디서 끊을지 정리해서 기획서로 전달해요. 글에서 @를 치면 캐릭터·용어를 골라 넣을 수 있어요.</p>
+    ${sec('sum','받는 사람이 가장 먼저 읽는 부분이에요.')}
+      <div class="field"><label>데모 이름</label><input class="inp" data-bind="demo||title" value="${esc(d.title)}" placeholder="예: 0장 체험판, 2027 봄 전시 버전"></div>
+      ${f('pitch','한 줄 소개','이 데모를 하고 나면 무엇이 기억에 남아야 하는지. 예: 거꾸로 가는 마을에서 보내는 첫날 밤',1)}
+      <div class="dm-3"><div class="field"><label>어디에 쓰나요</label><select class="inp" data-bind="demo||goal">${opt(DM_GOAL,d.goal,'— 고르기 —')}</select></div>
+        <div class="field"><label>누가 하나요</label><input class="inp" data-bind="demo||audience" value="${esc(d.audience)}" placeholder="예: 전시에 처음 온 사람"></div>
+        <div class="field"><label>플레이 시간(분)</label><input class="inp" type="number" min="0" data-num data-bind="demo||minutes" value="${isNum(d.minutes)?d.minutes:''}" placeholder="예: 15"></div>
+        <div class="field"><label>마감일</label><input class="inp" type="date" data-bind="demo||due" value="${esc(d.due)}"></div></div></section>
+    ${sec('when','본편의 어느 자리인지 고르면 날짜와 범위가 자동으로 정리돼요.')}
+      <div class="row" style="margin-bottom:12px"><div class="seg">${Object.entries(DM_REL).map(([k,[l]])=>`<button class="${d.rel===k?'on':''}" data-act="dmRel" data-v="${k}">${l}</button>`).join('')}</div><span class="mini">${DM_REL[d.rel][1]}</span></div>
+      ${d.rel==='only'?'':R.all.length?`<div class="dm-2"><div class="field"><label>${d.rel==='side'?'본편으로 치면 이 무렵부터':'여기서 시작'}</label><select class="inp" data-bind="demo||from" data-full>${storyOptions(d.from,'— 아직 안 정함 —')}</select></div><div class="field"><label>${d.rel==='side'?'이 무렵까지':'여기서 끝'}</label><select class="inp" data-bind="demo||to" data-full>${storyOptions(d.to,'— 시작한 곳까지만 —')}</select></div></div>
+        ${strip}${u.length?`<div class="dm-sum">본편 장면 ${R.all.length}개 중 <b>${u.length}개</b> (${Math.round(u.length/R.all.length*100)}%)${ch?` · ${ch.toLocaleString()}자`:''}${d0||d1?` · 작중 ${esc(d0===d1||!d1?d0:!d0?d1:d0+' ~ '+d1)}`:''}</div>`:'<div class="mini" style="margin-bottom:14px">칸 하나가 장면 하나예요. 시작과 끝을 고르면 색이 칠해져요.</div>'}`:'<div class="mini" style="margin-bottom:14px">스토리에 장면을 쓰면 여기서 범위를 고를 수 있어요. 지금은 아래에 글로만 적어도 돼요.</div>'}
+      ${f('when','어느 시점인지 글로 설명하면','예: 메롱이가 마을에 떨어진 첫날. 아직 아무도 메롱이의 정체를 모른다')}
+      <div class="dm-2">${f('before','그 전에 있었던 일','데모에는 안 나오지만 알아야 하는 앞 사정')}${f('know','플레이어가 알고 시작하는 것','예: 아무것도 모르고 시작한다. 이름만 알려 준다')}</div></section>
+    ${sec('flow','플레이어가 겪는 순서대로 적어요.')}
+      <div id="dmTime">${demoTime()}</div>${beats}
+      <div class="row">${fresh?`<button class="btn pri sm" data-act="dmImport">고른 범위의 본편 장면 ${fresh}개 가져오기</button>`:''}<button class="btn sm dm-add" data-act="dmBeatAdd">+ 흐름 추가</button></div></section>
+    ${sec('cast','이어 둔 본편 장면과 위에 쓴 글에서 이름을 찾아 채워요.')}<div id="dmCast">${demoCast()}</div></section>
+    ${sec('show','매력은 확실히 보여주고, 본편의 재미는 남겨 둬요.')}
+      <div class="dm-2">${f('show','꼭 보여줄 것','예: 거꾸로 움직이는 마을, 하루와의 말장난, 시계 퍼즐',3)}${f('hide','아직 밝히지 않을 것','예: 하루의 정체, 시계탑이 멈춘 이유',3)}</div>
+      ${fs.length?`<div class="lbl">데모 범위에 걸친 복선</div>${fs.map(({f:x,open,hide})=>`<div class="dm-f"><a class="fsx" data-go="fs:${x.id}">◆ ${esc(x.name||'(이름 없음)')}</a><span class="mini" style="flex:1${open&&!hide?';color:var(--err)':''}">${open?'답까지 밝혀져요':'떡밥만 나와요'}</span><div class="seg"><button class="${hide?'':'on'}" data-act="dmFs" data-id="${x.id}" data-v="">보여줌</button><button class="${hide?'on':''}" data-act="dmFs" data-id="${x.id}" data-v="hide">데모에선 뺌</button></div></div>`).join('')}`:''}</section>
+    ${sec('end','어디서 끊는지가 본편을 기다리게 만들어요.')}
+      <div class="dm-2">${f('end','끝나는 장면','예: 시계탑 문이 열리는 순간 화면이 꺼진다')}${f('hook','남길 궁금증','예: 하루는 왜 백 년을 기다렸을까?')}${f('after','끝난 뒤 보여줄 화면','예: 본편 예고 그림 한 장, 찜하기 안내, 출시 예정 시기')}${f('link','본편과의 연결','예: 저장은 이어지지 않음. 본편에선 하루의 첫 대사가 달라짐')}</div></section>
+    ${sec('todo','데모를 만들려면 필요한 것들이에요. 누가 하는지까지 적으면 바로 나눠 줄 수 있어요.')}
+      ${d.todos.map(t=>{const k=n=>`dtodo|${t.id}|${n}`,o=(l,v)=>l.map(x=>`<option ${x===v?'selected':''}>${x}</option>`).join('');return `<div class="dm-t ${t.state==='끝남'?'end':''}"><select class="inp" data-bind="${k('kind')}">${o(DM_KIND,t.kind)}</select><input class="inp" data-bind="${k('text')}" value="${esc(t.text)}" placeholder="무엇이 필요한지"><input class="inp" data-bind="${k('who')}" value="${esc(t.who)}" placeholder="담당"><select class="inp" data-bind="${k('state')}" data-full>${o(DM_STATE,t.state)}</select><button class="btn ghost sm" data-act="dmTodoDel" data-id="${t.id}" title="지우기">✕</button></div>`}).join('')}
+      <div class="sugg"><button class="btn sm dm-add" data-act="dmTodoAdd">+ 추가</button><span class="mini">추천:</span>${DM_TODO.filter(([,t])=>!d.todos.some(x=>x.text===t)).map(([k,t])=>`<button class="chip" data-act="dmTodoAdd" data-kind="${k}" data-label="${t}">+ ${t}</button>`).join('')}</div></section>
+    ${sec('etc','받는 사람이 궁금해할 만한 걸 자유롭게 더해요.')}
+      <div class="kv">${d.fields.map((x,i)=>`<div class="kv-row"><input class="inp kv-l" data-bind="demo||fields.${i}.label" value="${esc(x.label)}" placeholder="항목 이름"><textarea class="inp" rows="1" data-auto data-bind="demo||fields.${i}.value">${esc(x.value)}</textarea><button class="btn ghost sm" data-act="dmFieldDel" data-i="${i}" title="이 칸 지우기">✕</button></div>`).join('')}</div>
+      <div class="sugg"><button class="btn sm dm-add" data-act="dmFieldAdd">+ 빈 칸 추가</button><span class="mini">추천:</span>${DM_FIELD.filter(l=>!d.fields.some(x=>x.label===l)).map(l=>`<button class="chip" data-act="dmFieldAdd" data-label="${l}">+ ${l}</button>`).join('')}</div></section>
+  </div><aside class="dm-side" id="dmSide">${demoSide()}</aside></div>`;
+};
 
 /* ── 캐릭터 ── */
 function charListHtml(){
@@ -2020,6 +2201,7 @@ PAGES.memo=()=>{
 /* ───────── 동작 ───────── */
 async function delConfirm(what){return modal({title:'지울까요?',msg:esc(what)+'<br>지우면 되돌릴 수 없어요.',ok:'지우기',danger:true})}
 function scrubRefs(ids){
+  const dm=D.demo;['from','to'].forEach(k=>{if(ids.includes(dm[k]))dm[k]=''});dm.beats.forEach(b=>{if(ids.includes(b.node))b.node=''});
   D.memos.forEach(m=>{if(ids.includes(m.loc))m.loc=''});
   D.foreshadows.forEach(f=>{if(ids.includes(f.plant))f.plant='';if(ids.includes(f.payoff))f.payoff=''});
 }
@@ -2123,6 +2305,34 @@ const ACT={
     const list=storyListOf(x.id);list.splice(list.indexOf(x.node),1);scrubRefs(ids);
     const was=S.swAct;if(ids.includes(S.sel.story))S.sel.story=near?near.id:null;
     touch();render();if(S.swAct!==was)scrollToSec(S.sel.story);
+  },
+  // 데모 스토리
+  dmJump:el=>{const t=$('#dm-'+el.dataset.v);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})},
+  dmRel:el=>{D.demo.rel=el.dataset.v;touch();render()},
+  dmBeatAdd:()=>{const b={id:uid(),node:'',title:'',step:'',min:null,text:'',play:'',diff:''};D.demo.beats.push(b);touch();render();const i=$(`[data-beat="${b.id}"] .t`);if(i)i.focus()},
+  dmBeatMove:el=>{const l=D.demo.beats,i=l.findIndex(b=>b.id===el.dataset.id),j=i+(+el.dataset.v);if(i<0||j<0||j>=l.length)return;[l[i],l[j]]=[l[j],l[i]];touch();render()},
+  dmBeatDel:async el=>{const l=D.demo.beats,i=l.findIndex(b=>b.id===el.dataset.id),b=l[i];if(!b)return;if((b.title||b.text||b.play||b.diff)&&!(await delConfirm('데모 흐름 “'+beatName(b,i)+'”')))return;D.demo.beats=l.filter(x=>x!==b);touch();render()},
+  // 이미 가져온 장면은 그대로 두고, 빠진 장면만 본편 순서에 맞는 자리에 끼워요
+  dmImport:()=>{
+    const u=demoRange().units,l=D.demo.beats,at=id=>l.findIndex(b=>b.node===id);let n=0;
+    u.forEach((x,i)=>{
+      if(at(x.id)>=0)return;
+      const have=u.map(y=>at(y.id)).filter(k=>k>=0),p=i?at(u[i-1].id)+1:have.length?Math.min(...have):l.length;
+      l.splice(p,0,{id:uid(),node:x.id,title:'',step:'',min:null,text:'',play:'',diff:''});n++;
+    });
+    touch();render();toast(`본편 장면 ${n}개를 가져왔어요`);
+  },
+  dmPick:el=>{D.demo.pick[el.dataset.id]=!!el.dataset.v;touch();render()},
+  dmFs:el=>{if(el.dataset.v)D.demo.fs[el.dataset.id]=el.dataset.v;else delete D.demo.fs[el.dataset.id];touch();render()},
+  dmTodoAdd:el=>{D.demo.todos.push({id:uid(),kind:el.dataset.kind||'그림',text:el.dataset.label||'',who:'',state:DM_STATE[0]});touch();render();if(!el.dataset.label){const i=$$('.dm-t input').at(-2);if(i)i.focus()}},
+  dmTodoDel:el=>{D.demo.todos=D.demo.todos.filter(t=>t.id!==el.dataset.id);touch();render()},
+  dmFieldAdd:el=>{D.demo.fields.push({label:el.dataset.label||'',value:''});touch();render();const i=$$('#dm-etc .kv-row').at(-1);if(i)$(el.dataset.label?'textarea':'input',i).focus()},
+  dmFieldDel:async el=>{const f=D.demo.fields[+el.dataset.i];if(!f||(f.value&&!(await delConfirm('“'+(f.label||'이 칸')+'”'))))return;D.demo.fields=D.demo.fields.filter(x=>x!==f);touch();render()},
+  dmExport:()=>xOpen('demo'),
+  dmCopy:async()=>{
+    const t=demoPlain();
+    try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();const ok=document.execCommand('copy');a.remove();if(!ok){toast('복사하지 못했어요');return}}
+    toast('기획서를 글로 복사했어요');
   },
   galAdd:el=>pickImages(ims=>addImagesTo(el.dataset.id,ims,null)),
   galIns:el=>{
@@ -2277,6 +2487,9 @@ function bindTarget(k,id){
     case 'event':return D.timeline.events.find(e=>e.id===id);
     case 'fs':return fsById(id);
     case 'memo':return D.memos.find(m=>m.id===id);
+    case 'demo':return D.demo;
+    case 'dbeat':return D.demo.beats.find(b=>b.id===id);
+    case 'dtodo':return D.demo.todos.find(t=>t.id===id);
     case 'edge':return D.relations.edges.find(e=>e.id===id);
     case 'note':return D.relations.notes.find(n=>n.id===id);
   }
@@ -2304,6 +2517,10 @@ const REG={
   termList:()=>{const b=$('#termList');if(b)b.innerHTML=termListHtml()},
   charList:()=>{const b=$('#charList');if(b)b.innerHTML=charListHtml()},
   side:()=>renderSide(),
+  demo:()=>{
+    const a=$('#dmSide'),t=$('#dmTime'),c=$('#dmCast');if(a)a.innerHTML=demoSide();if(t)t.innerHTML=demoTime();
+    if(c&&!c.contains(document.activeElement))c.innerHTML=demoCast(); // 적는 중인 칸은 건드리지 않아요
+  },
 };
 const regT={};
 function refreshRegion(name){clearTimeout(regT[name]);regT[name]=setTimeout(()=>{LI=null;REG[name]&&REG[name]()},120)}
@@ -2317,6 +2534,7 @@ function afterBind(el,isChange){
       if(S.view==='side')p.scrollTop=(p.scrollHeight-p.clientHeight)*el.selectionStart/(el.value.length||1)},120);
   }
   if(el.dataset.rr)refreshRegion(el.dataset.rr);
+  if(el.dataset.bind&&/^(demo|dbeat|dtodo)\|/.test(el.dataset.bind))refreshRegion('demo');
   if(el.dataset.bind&&el.dataset.bind.endsWith('|content'))swCount();
   if(el.dataset.bind&&el.dataset.bind.startsWith('node|'))refreshRegion('tree');
   if(isChange&&el.dataset.full!==undefined)render();
@@ -2409,7 +2627,9 @@ window.addEventListener('resize',()=>{if(S.page==='rel')drawBoard()});
 
 /* ───────── 내보내기 (PDF·PNG) ───────── */
 const XW=794,XH=1123,XPAD=56,XBODY=1003,XCW=XW-XPAD*2;
-const XO={fmt:'pdf',cover:true,chars:true,rel:true,tl:true,story:true,scenes:true,imgs:true,terms:true,fs:false,memo:false,marks:false};
+// 내보내기 두 가지: 전체 문서(all)와 데모 기획서(demo). XO는 지금 고른 쪽을 가리켜요.
+const XOS={demo:{kind:'demo',fmt:'pdf',cover:true,hide:true,todo:true,scenes:false,imgs:true,marks:true},all:{fmt:'pdf',cover:true,chars:true,rel:true,tl:true,story:true,scenes:true,imgs:true,terms:true,fs:false,memo:false,demo:false,marks:false}};
+let XO=XOS.all;
 const XFONT=`'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif`;
 const EXPORT_CSS=`
 .xp-page{width:794px;height:1123px;padding:56px 56px 0;box-sizing:border-box;background:#fff;color:#1e2a36;font-family:${XFONT};font-size:13px;line-height:1.7;position:relative;overflow:hidden;word-break:keep-all;overflow-wrap:anywhere;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -2467,7 +2687,7 @@ document.head.insertAdjacentHTML('beforeend','<style id="xpCss">'+EXPORT_CSS+'</
 function xrich(t){
   if(!t) return '';
   let h=esc(t);
-  h=h.replace(RE_UNDEC,(m,a)=>XO.marks?`<span class="xp-u">${a}</span>`:a);
+  h=h.replace(RE_UNDEC,(m,a)=>XO.marks?`<span class="xp-u">${a}</span>${XO.kind==='demo'?'<span class="xp-sub"> (미정)</span>':''}`:a);
   h=h.replace(RE_LINK,(m,t2,d)=>{const r=li().get(norm(t2)),disp=d||t2;return r&&r.k==='char'?`<b style="color:${r.o.color}">${disp}</b>`:disp});
   h=h.replace(RE_FS,(m,n)=>XO.marks?`<span class="xp-f">◆ ${n}</span>`:n);
   return h;
@@ -2551,7 +2771,67 @@ function xRelSvg(){
   });
   return h+'</svg>';
 }
+function xDemoBlocks(cover){
+  const B=[],d=D.demo,add=(h,o={})=>B.push({h,...o}),has=t=>!!(t&&String(t).trim()),R=demoRange(),u=R.units,title=D.info.title||'제목 없는 이야기';
+  const due=(d.due||'').split('-').map(Number),dueT=due.length===3?`${due[0]}년 ${due[1]}월 ${due[2]}일`:'';
+  if(cover)add(`<div class="xp-cover">${D.info.cover?`<img src="${D.info.cover}" alt=""/>`:''}<h1>${esc(title)}</h1><p style="font-size:19px;font-weight:700;color:#2392d0;margin-bottom:12px">데모 스토리 기획서</p>${d.title?`<p>${esc(d.title)}</p>`:''}<div class="xp-line"></div>${has(d.pitch)?`<p>${xbr(d.pitch)}</p>`:''}<div class="xp-credit" style="margin-top:22px">${[d.goal,isNum(d.minutes)?`${d.minutes}분`:'',dueT?dueT+'까지':''].filter(Boolean).map(esc).join(' · ')}</div></div>`,{cover:true});
+  B.push({brk:true});
+  // 제목은 그 아래 내용이 있을 때만 넣고, 번호는 실제로 나온 것만 세요
+  let no=0;
+  const sec=(t,f)=>{const n=B.length;f();if(B.length===n)return;no++;B.splice(n,0,{h:`<div class="xp-sec" style="font-size:20px;${no>1?'margin-top:30px':''}">${no}. ${t}</div>`,keep:true})};
+  const row=(l,v)=>{if(!has(v))return;if(v.length<=700)add(`<div class="xp-row"><b>${esc(l)}</b><div>${xbr(v)}</div></div>`);else{add(`<div class="xp-lbl">${esc(l)}</div>`,{keep:true});xParas(v).forEach(h=>add(h))}};
+  sec('데모 개요',()=>{row('데모 이름',d.title);row('한 줄 소개',d.pitch);row('쓰는 곳',d.goal);row('하는 사람',d.audience);row('플레이 시간',isNum(d.minutes)?`약 ${d.minutes}분`:'');row('마감일',dueT)});
+  sec('어느 시점의 이야기인가',()=>{
+    if(u.length||has(d.when)||has(d.before)||has(d.know)||d.rel!=='head')row('본편과의 관계',`${DM_REL[d.rel][0]} (${DM_REL[d.rel][2]})`);
+    if(u.length){
+      const inn=new Set(u.map(x=>x.id)),w=Math.max(3,Math.min(22,Math.floor((XCW-D.story.acts.length*8)/R.all.length)-3)),d0=dayOf(u[0]),d1=dayOf(u.at(-1));
+      add(`<div class="xp-map" style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 2px">${D.story.acts.map((a,i)=>{const c=R.all.filter(x=>x.act===a);return c.length?`<div><div style="font-size:10px;color:#677686;height:17px;overflow:hidden;width:${Math.min(XCW,c.length*(w+3))}px;white-space:nowrap">${esc(headText(i+1,a.title))}</div><div style="display:flex;flex-wrap:wrap;gap:3px">${c.map(x=>`<div style="width:${w}px;height:16px;border-radius:3px;background:${inn.has(x.id)?'#4fb3ea':'#e4e9ef'}"></div>`).join('')}</div></div>`:''}).join('')}</div><div class="xp-cap" style="margin-bottom:6px">본편 장면 ${R.all.length}개 중 ${u.length}개 (파란 칸이 데모)</div>`);
+      row('시작',u[0].label);if(u.length>1)row('끝',u.at(-1).label);row('작중 날짜',d0===d1||!d1?d0:!d0?d1:d0+' ~ '+d1);
+    }
+    row('시점',d.when);row('그 전에 있었던 일',d.before);row('알고 시작하는 것',d.know);
+  });
+  sec('데모 흐름',()=>{
+    const t=demoMin();if(t&&d.beats.length)add(`<div class="xp-sub" style="margin-bottom:4px">흐름 ${d.beats.length}개 · 약 ${t}분</div>`,{keep:true});
+    d.beats.forEach((b,i)=>{
+      const x=findStory(b.node);
+      add(`<div class="xp-h3" style="color:#1f7fb8">${i+1}. ${xrich(beatName(b,i))}<span class="xp-d">${[b.step,isNum(b.min)?b.min+'분':''].filter(Boolean).join(' · ')}</span></div>`,{keep:has(b.text)||has(b.play)||has(b.diff)||!!x});
+      xParas(b.text).forEach(h=>add(h));row('플레이',b.play);row('본편과 다른 점',b.diff);if(x)row('본편 장면',x.label);
+    });
+  });
+  const P=demoPeople();
+  sec('나오는 인물과 용어',()=>{
+    P.cs.filter(c=>c.on).forEach(({o:c})=>add(`<div class="xp-row"><b style="color:${c.color}">${esc(c.name)}</b><div>${xrich(d.note[c.id])}<span class="xp-sub">${[has(d.note[c.id])?'':c.keywords.map(k=>'#'+esc(k)).join(' '),esc(c.role||'')].filter(Boolean).join(' · ').replace(/^/,has(d.note[c.id])?' · ':'')}</span></div></div>`));
+    P.ts.filter(t=>t.on).forEach(({o:t})=>add(`<div class="xp-row"><b>${esc(t.name)}</b><div>${xrich(t.short)||'<span class="xp-sub">설명 없음</span>'}<span class="xp-sub"> · ${esc(t.cat||'용어')}</span></div></div>`));
+  });
+  sec(XO.hide===false?'보여줄 것':'보여줄 것과 아낄 것',()=>{
+    row('꼭 보여줄 것',d.show);
+    if(XO.hide!==false){row('밝히지 않을 것',d.hide);const F=demoFs(),nm=l=>l.map(x=>x.f.name).filter(Boolean).join(', ');row('나오는 복선',nm(F.filter(x=>!x.hide&&!x.open)));row('답까지 나오는 복선',nm(F.filter(x=>!x.hide&&x.open)));row('데모에선 뺄 복선',nm(F.filter(x=>x.hide)))}
+  });
+  sec('끝맺음과 본편 연결',()=>{row('끝나는 장면',d.end);row('남길 궁금증',d.hook);row('끝난 뒤 화면',d.after);row('본편과의 연결',d.link)});
+  if(XO.todo!==false)sec('준비할 것',()=>d.todos.filter(t=>has(t.text)).forEach(t=>add(`<div class="xp-tl"><b>${esc(t.kind)}</b><div>${esc(t.text)}${has(t.who)?`<span class="xp-sub"> · ${esc(t.who)}</span>`:''}</div><span class="xp-chip ${t.state==='끝남'?'t':t.state==='하는 중'?'':'g'}" style="align-self:center">${esc(t.state)}</span></div>`)));
+  sec('그 밖에',()=>d.fields.forEach(f=>row(f.label||'기타',f.value)));
+  if(XO.kind==='demo'&&XO.scenes){
+    const ns=demoNodes(R).filter(x=>has(x.node[nodeKey(x)]));
+    if(ns.length){B.push({brk:true});add('<div class="xp-sec" style="font-size:20px">붙임. 본편 원고</div>',{keep:true});
+      ns.forEach(x=>{add(`<div class="xp-h4">${esc(headText(x.num,x.node.title))}</div>`,{keep:true});xNodeBlocks(x.node,x.node[nodeKey(x)],x.node.mode==='dialogue').forEach(h=>add(h))})}
+  }
+  return no||cover?B:[];
+}
+// 붙여 넣기 좋은 글 (제목은 #, 항목은 -)
+function demoPlain(){
+  const was=XO;XO={...XOS.demo,scenes:false};LI=null;let B;try{B=xDemoBlocks(false)}finally{XO=was}
+  const el=document.createElement('div'),tx=e=>e.textContent.trim(),d=D.demo;
+  return `# ${D.info.title||'제목 없는 이야기'} — 데모 스토리 기획서\n`+B.filter(b=>!b.brk&&!b.h.includes('xp-map')).map(b=>{
+    el.innerHTML=b.h.replace(/<br\/>/g,'\n    ');const e=el.firstElementChild,c=e.className;
+    if(c==='xp-sec')return '\n## '+tx(e);
+    if(c==='xp-h3'){const m=$('.xp-d',e),t=m?m.textContent:'';if(m)m.remove();return `\n### ${tx(e)}${t?` (${t})`:''}`}
+    if(c==='xp-row')return `- ${tx(e.children[0])}: ${tx(e.children[1])}`;
+    if(c==='xp-tl')return `- [${tx(e.children[2])}] ${tx(e.children[0])}: ${tx(e.children[1])}`;
+    return tx(e);
+  }).join('\n')+'\n';
+}
 function xBlocks(){
+  if(XO.kind==='demo')return xDemoBlocks(XO.cover);
   const B=[],add=(h,o={})=>B.push({h,...o}),brk=()=>B.push({brk:true}),addAll=(arr)=>arr.forEach(h=>add(h));
   const sec=(t,sub='')=>add(`<div class="xp-sec">${t}${sub?`<small>${sub}</small>`:''}</div>`,{keep:true});
   const I=D.info,title=I.title||'제목 없는 이야기';
@@ -2618,6 +2898,7 @@ function xBlocks(){
       });
     });
   }
+  if(XO.demo){const b=xDemoBlocks(false);if(b.some(x=>!x.brk)){brk();sec('데모 스토리');B.push(...b.filter(x=>!x.brk))}}
   if(XO.terms&&D.terms.length){
     brk();sec('용어 사전',D.terms.length+'개');
     const cats=[...D.termCats,...new Set(D.terms.map(t=>t.cat).filter(c=>!D.termCats.includes(c)))];
@@ -2668,15 +2949,15 @@ function xPaginate(B){
 function xSide(){
   const ck=(k,l,sub='')=>`<label class="chk"><input type="checkbox" data-xo="${k}" ${XO[k]?'checked':''}> ${l}${sub?` <span class="mini">${sub}</span>`:''}</label>`;
   const inArt=!!DL;
-  return `<div class="row" style="justify-content:space-between"><b style="font-size:16px">내보내기</b><button class="btn ghost sm" data-act="xClose">닫기 ✕</button></div>
+  return `<div class="row" style="justify-content:space-between"><b style="font-size:16px">${XO.kind==='demo'?'데모 기획서 내보내기':'내보내기'}</b><button class="btn ghost sm" data-act="xClose">닫기 ✕</button></div>
     <div class="mini">읽기 좋게 정리한 A4 문서로 내보내요. 오른쪽이 실제로 나올 모습이에요.</div>
     <div class="lbl" style="margin:8px 0 0">형식</div>
     <div class="seg full"><button class="${XO.fmt==='pdf'?'on':''}" data-act="xFmt" data-v="pdf">PDF</button><button class="${XO.fmt==='png'?'on':''}" data-act="xFmt" data-v="png">PNG 여러 장</button></div>
     <div class="mini">${XO.fmt==='pdf'?'한 파일에 모든 쪽이 들어가요.':'쪽마다 이미지 한 장씩, 압축 파일 하나로 묶어서 받아요.'}</div>
     <div class="lbl" style="margin:8px 0 0">넣을 내용</div>
-    ${ck('cover','표지와 기본 정보')}${ck('chars','캐릭터')}${ck('rel','관계도')}${ck('tl','연표')}${ck('story','스토리 (큰 틀·날짜별 틀)')}
+    ${XO.kind==='demo'?`${ck('cover','표지')}${ck('hide','밝히지 않을 것·복선','스포일러 주의')}${ck('todo','준비할 것','팀 안에서 볼 때')}${ck('scenes','본편 원고 붙이기')}<div style="padding-left:22px">${ck('imgs','원고 속 이미지')}</div>`:`${ck('cover','표지와 기본 정보')}${ck('chars','캐릭터')}${ck('rel','관계도')}${ck('tl','연표')}${ck('story','스토리 (큰 틀·날짜별 틀)')}
     <div style="padding-left:22px;display:flex;flex-direction:column;gap:9px">${ck('scenes','세부 장면 본문까지')}${ck('imgs','컷신·연출 이미지')}</div>
-    ${ck('terms','용어 사전')}${ck('fs','복선','스포일러 주의')}${ck('memo','메모','작업용')}
+    ${ck('demo','데모 스토리')}${ck('terms','용어 사전')}${ck('fs','복선','스포일러 주의')}${ck('memo','메모','작업용')}`}
     <div class="lbl" style="margin:8px 0 0">표시</div>
     ${ck('marks','미정·복선 표시 남기기')}<div class="mini" style="padding-left:22px;margin-top:-4px">끄면 일반 글자로 나와요</div>
     <div class="mini" id="xpCount" style="margin-top:6px"></div>
@@ -2686,12 +2967,13 @@ function xSide(){
 }
 function xRender(){
   LI=null;
-  const pages=xPaginate(xBlocks()),title=D.info.title||'제목 없는 이야기';
+  const pages=xPaginate(xBlocks()),title=(D.info.title||'제목 없는 이야기')+(XO.kind==='demo'?' · 데모 스토리 기획서':'');
   $('#xpPages').innerHTML=pages.length?pages.map((p,i)=>`<div class="xp-wrap"><div class="xp-page"><div class="xp-body">${p.blocks.map(h=>`<div class="xb">${h}</div>`).join('')}</div>${p.cover?'':`<div class="xp-foot"><span>${esc(title)}</span><span>${i+1}</span></div>`}</div></div>`).join('')
     :'<div class="empty" style="background:#fff">내보낼 내용이 없어요. 왼쪽에서 넣을 내용을 골라 주세요.</div>';
   const c=$('#xpCount');if(c)c.textContent=pages.length?`모두 ${pages.length}쪽`:'';
 }
-function xOpen(){
+function xOpen(kind='all'){
+  XO=XOS[kind];
   $('#xpSide').innerHTML=xSide();
   $('#xport').classList.remove('hidden');document.body.classList.add('xp-printing');
   xRender();
@@ -2762,7 +3044,7 @@ let xBusy=false;
 async function xExport(){
   if(xBusy)return;
   const els=$$('#xpPages .xp-page');if(!els.length)return;
-  xBusy=true;const btn=$('#xpGo'),msg=$('#xpMsg'),base='Story_'+stamp(),scale=2;
+  xBusy=true;const btn=$('#xpGo'),msg=$('#xpMsg'),base=(XO.kind==='demo'?'Demo_':'Story_')+stamp(),scale=2;
   btn.disabled=true;
   try{
     const out=[];
